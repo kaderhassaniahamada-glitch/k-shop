@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>K.SHOP - Formations Premium</title>
+  <script src="https://js.stripe.com/v3/"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --dark-bg: #0A0E1F;
+      --dark-section: #121829;
+      --dark-card: #1A1F35;
+      --text-primary: #FFFFFF;
+      --text-secondary: #9CA3AF;
+      --accent-gold: #D4AF37;
+      --border-color: #2D3548;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--dark-bg);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* ===== ANIMATED BACKGROUND ===== */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(ellipse 80% 80% at 50% 20%, rgba(212, 175, 55, 0.05) 0%, transparent 50%),
+                  radial-gradient(ellipse 80% 80% at 80% 80%, rgba(5, 150, 105, 0.03) 0%, transparent 50%);
+      z-index: -1;
+      pointer-events: none;
+      animation: gradientShift 15s ease-in-out infinite;
+    }
+
+    @keyframes gradientShift {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(10, 14, 31, 0.7);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(45, 53, 72, 0.2);
+      padding: 16px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.3s ease;
+    }
+
+    nav.scrolled {
+      background: rgba(10, 14, 31, 0.95);
+      padding: 12px 40px;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, #D4AF37, #059669);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.2em;
+      color: #fff;
+    }
+
+    .logo-text {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.4em;
+      font-weight: 800;
+      background: linear-gradient(135deg, #D4AF37, #059669);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: 1px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-weight: 500;
+      cursor: pointer;
+      transition: color 0.3s ease;
+      position: relative;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent-gold);
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      margin-top: 60px;
+      padding: 120px 40px;
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 80px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -30%;
+      right: -20%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.08) 0%, transparent 70%);
+      border-radius: 50%;
+      filter: blur(80px);
+    }
+
+    .hero-content {
+      z-index: 2;
+    }
+
+    .hero h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 4.2em;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+
+    .hero h1 .word {
+      display: inline-block;
+      animation: slideUp 0.8s ease-out backwards;
+      margin-right: 0.1em;
+    }
+
+    .hero h1 .word:nth-child(1) { animation-delay: 0s; }
+    .hero h1 .word:nth-child(2) { animation-delay: 0.1s; }
+    .hero h1 .word:nth-child(3) { animation-delay: 0.2s; }
+    .hero h1 .word:nth-child(4) { animation-delay: 0.3s; }
+    .hero h1 .word:nth-child(5) { animation-delay: 0.4s; }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-subtitle {
+      font-size: 1.2em;
+      color: var(--text-secondary);
+      margin-bottom: 32px;
+      line-height: 1.8;
+      max-width: 550px;
+      animation: fadeIn 0.8s ease-out 0.3s backwards;
+      font-weight: 400;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .hero-benefits {
+      display: flex;
+      gap: 24px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+      animation: fadeIn 0.8s ease-out 0.4s backwards;
+    }
+
+    .benefit-tag {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(45, 53, 72, 0.3);
+      padding: 10px 16px;
+      border-radius: 50px;
+      border: 1px solid rgba(212, 175, 55, 0.15);
+      font-size: 0.95em;
+      color: var(--text-secondary);
+      transition: all 0.3s ease;
+    }
+
+    .benefit-tag:hover {
+      background: rgba(45, 53, 72, 0.6);
+      border-color: var(--accent-gold);
+    }
+
+    .benefit-tag strong {
+      color: var(--accent-gold);
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      animation: fadeIn 0.8s ease-out 0.5s backwards;
+    }
+
+    .btn-primary {
+      padding: 14px 32px;
+      background: linear-gradient(135deg, #D4AF37, #E5C158);
+      color: #000;
+      border: none;
+      border-radius: 12px;
+      font-size: 1em;
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(212, 175, 55, 0.2);
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .btn-primary:hover::before {
+      left: 100%;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 40px rgba(212, 175, 55, 0.35);
+    }
+
+    .btn-secondary {
+      padding: 14px 32px;
+      background: transparent;
+      color: var(--text-primary);
+      border: 1.5px solid rgba(160, 168, 184, 0.4);
+      border-radius: 12px;
+      font-size: 1em;
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--text-secondary);
+      background: rgba(160, 168, 184, 0.1);
+      transform: translateY(-3px);
+    }
+
+    /* ===== HERO VISUAL ===== */
+    .hero-visual {
+      z-index: 2;
+      position: relative;
+      height: 500px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mockup-container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .mockup-laptop {
+      position: absolute;
+      width: 280px;
+      height: 180px;
+      background: linear-gradient(135deg, #1A1F35, #121829);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 16px;
+      padding: 8px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+      animation: float 4s ease-in-out infinite;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+    }
+
+    .mockup-screen {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #2D3548, #1A1F35);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 2em;
+    }
+
+    .mockup-phone {
+      position: absolute;
+      width: 120px;
+      height: 240px;
+      background: linear-gradient(135deg, #1A1F35, #121829);
+      border: 8px solid #0A0E1F;
+      border-radius: 20px;
+      padding: 4px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      animation: float 5s ease-in-out infinite;
+      animation-delay: -1s;
+      bottom: 40px;
+      right: 20%;
+      z-index: 2;
+    }
+
+    .mockup-phone::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60%;
+      height: 24px;
+      background: #0A0E1F;
+      border-radius: 0 0 20px 20px;
+      z-index: 10;
+    }
+
+    .phone-screen {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #2D3548, #1A1F35);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5em;
+    }
+
+    .floating-card {
+      position: absolute;
+      width: 140px;
+      padding: 16px;
+      background: rgba(26, 31, 53, 0.8);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 12px;
+      font-size: 0.75em;
+      animation: float 6s ease-in-out infinite;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .floating-card:nth-child(4) {
+      top: 50px;
+      left: 10%;
+      animation-delay: 0s;
+    }
+
+    .floating-card:nth-child(5) {
+      bottom: 100px;
+      left: 5%;
+      animation-delay: -2s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+
+    /* ===== SECTION GENERALE ===== */
+    .section {
+      padding: 100px 40px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 2.8em;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 60px;
+      color: var(--text-primary);
+      line-height: 1.2;
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== WHY LEARN ===== */
+    .why-learn-section {
+      background: linear-gradient(135deg, var(--dark-section) 0%, var(--dark-bg) 100%);
+    }
+
+    .why-learn-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 32px;
+    }
+
+    .why-learn-card {
+      background: var(--dark-card);
+      border: 1px solid var(--border-color);
+      padding: 40px;
+      border-radius: 20px;
+      transition: all 0.3s ease;
+      animation: cardFadeIn 0.6s ease-out forwards;
+    }
+
+    @keyframes cardFadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .why-learn-card:nth-child(1) { animation-delay: 0s; }
+    .why-learn-card:nth-child(2) { animation-delay: 0.1s; }
+    .why-learn-card:nth-child(3) { animation-delay: 0.2s; }
+
+    .why-learn-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(212, 175, 55, 0.2);
+      box-shadow: 0 20px 50px rgba(212, 175, 55, 0.08);
+    }
+
+    .why-learn-icon {
+      font-size: 2.5em;
+      margin-bottom: 16px;
+    }
+
+    .why-learn-card h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.3em;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--text-primary);
+    }
+
+    .why-learn-card p {
+      color: var(--text-secondary);
+      font-size: 0.95em;
+      line-height: 1.7;
+    }
+
+    /* ===== TRUST ===== */
+    .trust-section {
+      padding: 50px 40px;
+      background: var(--dark-section);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+      border-radius: 20px;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      animation: fadeInUp 0.8s ease-out backwards;
+    }
+
+    .trust-item:nth-child(1) { animation-delay: 0s; }
+    .trust-item:nth-child(2) { animation-delay: 0.1s; }
+    .trust-item:nth-child(3) { animation-delay: 0.2s; }
+    .trust-item:nth-child(4) { animation-delay: 0.3s; }
+    .trust-item:nth-child(5) { animation-delay: 0.4s; }
+
+    .trust-item-icon {
+      font-size: 1.4em;
+      min-width: 24px;
+    }
+
+    .trust-item-text {
+      color: var(--text-secondary);
+      font-size: 0.95em;
+    }
+
+    /* ===== FORMATIONS ===== */
+    .formations-section {
+      background: linear-gradient(135deg, var(--dark-bg) 0%, var(--dark-section) 100%);
+    }
+
+    .formations-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 32px;
+    }
+
+    .formation-card {
+      background: var(--dark-card);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+      position: relative;
+      cursor: pointer;
+      animation: cardFadeIn 0.6s ease-out forwards;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    }
+
+    .formation-card:nth-child(1) { animation-delay: 0s; }
+    .formation-card:nth-child(2) { animation-delay: 0.1s; }
+    .formation-card:nth-child(3) { animation-delay: 0.2s; }
+
+    .formation-card:hover {
+      border-color: rgba(212, 175, 55, 0.3);
+      transform: translateY(-12px);
+      box-shadow: 0 24px 60px rgba(212, 175, 55, 0.12);
+    }
+
+    .formation-header {
+      height: 200px;
+      background: linear-gradient(135deg, #D4AF37, #059669);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4em;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .formation-header::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, transparent, rgba(255,255,255,0.1));
+    }
+
+    .formation-badge {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: rgba(0, 0, 0, 0.4);
+      color: var(--accent-gold);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.8em;
+      font-weight: 700;
+      z-index: 10;
+      backdrop-filter: blur(5px);
+    }
+
+    .formation-body {
+      padding: 32px;
+    }
+
+    .formation-body h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.5em;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--text-primary);
+    }
+
+    .formation-body p {
+      color: var(--text-secondary);
+      font-size: 0.95em;
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+
+    .formation-level {
+      display: inline-block;
+      background: rgba(212, 175, 55, 0.1);
+      color: var(--accent-gold);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.85em;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .formation-meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .formation-meta-item {
+      text-align: center;
+    }
+
+    .meta-icon {
+      font-size: 1.4em;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .meta-label {
+      font-size: 0.85em;
+      color: var(--text-secondary);
+    }
+
+    .meta-value {
+      font-size: 0.95em;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .formation-price {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .price-current {
+      font-size: 2.2em;
+      font-weight: 800;
+      color: var(--accent-gold);
+    }
+
+    .price-old {
+      font-size: 1.1em;
+      color: var(--text-secondary);
+      text-decoration: line-through;
+      opacity: 0.5;
+    }
+
+    .formation-card .btn-primary {
+      width: 100%;
+    }
+
+    /* ===== ADVANTAGES ===== */
+    .advantages-section {
+      background: var(--dark-bg);
+    }
+
+    .advantages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 28px;
+    }
+
+    .advantage-card {
+      background: var(--dark-card);
+      border: 1px solid var(--border-color);
+      padding: 32px;
+      border-radius: 20px;
+      text-align: center;
+      transition: all 0.3s ease;
+      animation: cardFadeIn 0.6s ease-out forwards;
+    }
+
+    .advantage-card:nth-child(1) { animation-delay: 0s; }
+    .advantage-card:nth-child(2) { animation-delay: 0.1s; }
+    .advantage-card:nth-child(3) { animation-delay: 0.2s; }
+    .advantage-card:nth-child(4) { animation-delay: 0.3s; }
+    .advantage-card:nth-child(5) { animation-delay: 0.4s; }
+    .advantage-card:nth-child(6) { animation-delay: 0.5s; }
+
+    .advantage-card:hover {
+      border-color: rgba(212, 175, 55, 0.2);
+      transform: translateY(-6px);
+      background: rgba(26, 31, 53, 0.8);
+    }
+
+    .advantage-icon {
+      font-size: 3em;
+      margin-bottom: 16px;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .advantage-card:hover .advantage-icon {
+      transform: scale(1.1);
+    }
+
+    .advantage-card h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.2em;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--text-primary);
+    }
+
+    .advantage-card p {
+      color: var(--text-secondary);
+      font-size: 0.95em;
+      line-height: 1.6;
+    }
+
+    /* ===== TESTIMONIALS ===== */
+    .testimonials-section {
+      background: linear-gradient(135deg, var(--dark-section) 0%, var(--dark-bg) 100%);
+    }
+
+    .testimonial-card {
+      background: var(--dark-card);
+      border: 1px solid var(--border-color);
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto;
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    .testimonial-stars {
+      font-size: 1.3em;
+      margin-bottom: 20px;
+      letter-spacing: 4px;
+    }
+
+    .testimonial-text {
+      font-size: 1.1em;
+      color: var(--text-secondary);
+      margin-bottom: 28px;
+      line-height: 1.8;
+      font-style: italic;
+    }
+
+    .testimonial-author {
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+      font-size: 1.05em;
+    }
+
+    .testimonial-role {
+      color: var(--accent-gold);
+      font-size: 0.9em;
+    }
+
+    /* ===== FAQ ===== */
+    .faq-section {
+      background: var(--dark-bg);
+    }
+
+    .faq-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      background: var(--dark-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      margin-bottom: 12px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      animation: cardFadeIn 0.6s ease-out forwards;
+    }
+
+    .faq-item:nth-child(1) { animation-delay: 0s; }
+    .faq-item:nth-child(2) { animation-delay: 0.1s; }
+    .faq-item:nth-child(3) { animation-delay: 0.2s; }
+    .faq-item:nth-child(4) { animation-delay: 0.3s; }
+    .faq-item:nth-child(5) { animation-delay: 0.4s; }
+
+    .faq-item:hover {
+      border-color: rgba(212, 175, 55, 0.2);
+      box-shadow: 0 8px 20px rgba(212, 175, 55, 0.08);
+    }
+
+    .faq-header {
+      padding: 20px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      color: var(--text-primary);
+      transition: color 0.3s ease;
+    }
+
+    .faq-header:hover {
+      color: var(--accent-gold);
+    }
+
+    .faq-icon {
+      transition: transform 0.3s ease;
+      font-size: 1.2em;
+    }
+
+    .faq-item.active .faq-icon {
+      transform: rotate(180deg);
+    }
+
+    .faq-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+      color: var(--text-secondary);
+    }
+
+    .faq-item.active .faq-body {
+      max-height: 300px;
+      padding: 0 20px 20px 20px;
+    }
+
+    /* ===== CONTACT ===== */
+    .contact-section {
+      background: linear-gradient(135deg, var(--dark-bg) 0%, var(--dark-section) 100%);
+    }
+
+    .contact-card {
+      background: var(--dark-card);
+      border: 1px solid var(--border-color);
+      padding: 48px;
+      border-radius: 20px;
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: center;
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    .contact-card h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.5em;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--text-primary);
+    }
+
+    .contact-card p {
+      color: var(--text-secondary);
+      margin-bottom: 28px;
+      font-size: 0.95em;
+      line-height: 1.6;
+    }
+
+    .contact-email {
+      display: inline-block;
+      font-size: 1.3em;
+      color: var(--accent-gold);
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      margin-bottom: 28px;
+    }
+
+    .contact-email:hover {
+      transform: scale(1.05);
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--dark-bg);
+      border-top: 1px solid var(--border-color);
+      padding: 60px 40px;
+      color: var(--text-secondary);
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-section h4 {
+      color: var(--text-primary);
+      margin-bottom: 16px;
+      font-weight: 700;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .footer-section p {
+      line-height: 1.6;
+      font-size: 0.95em;
+    }
+
+    .footer-section a {
+      display: block;
+      color: var(--text-secondary);
+      text-decoration: none;
+      margin-bottom: 8px;
+      font-size: 0.95em;
+      transition: color 0.3s ease;
+      cursor: pointer;
+    }
+
+    .footer-section a:hover {
+      color: var(--accent-gold);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border-color);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 0.9em;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* ===== MESSAGE ===== */
+    #message {
+      position: fixed;
+      top: 100px;
+      right: 20px;
+      z-index: 2000;
+      animation: slideInRight 0.4s ease-out;
+    }
+
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(400px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .message-success {
+      background: linear-gradient(135deg, #059669, #10B981);
+      color: #fff;
+      padding: 16px 24px;
+      border-radius: 12px;
+      box-shadow: 0 12px 30px rgba(5, 150, 105, 0.3);
+      font-weight: 600;
+      font-size: 0.95em;
+    }
+
+    .message-error {
+      background: linear-gradient(135deg, #dc2626, #ef4444);
+      color: #fff;
+      padding: 16px 24px;
+      border-radius: 12px;
+      box-shadow: 0 12px 30px rgba(239, 68, 68, 0.3);
+      font-weight: 600;
+      font-size: 0.95em;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 80px 30px;
+      }
+
+      .hero h1 {
+        font-size: 3em;
+      }
+
+      .section-title {
+        font-size: 2.2em;
+      }
+
+      nav {
+        padding: 14px 30px;
+      }
+
+      .nav-links {
+        gap: 24px;
+      }
+
+      .hero-visual {
+        height: 350px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        padding: 12px 20px;
+      }
+
+      .nav-links {
+        gap: 16px;
+        font-size: 0.9em;
+      }
+
+      .hero {
+        margin-top: 70px;
+        padding: 60px 20px;
+      }
+
+      .hero h1 {
+        font-size: 2.2em;
+      }
+
+      .hero-subtitle {
+        font-size: 1.05em;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+      }
+
+      .btn-primary,
+      .btn-secondary {
+        width: 100%;
+      }
+
+      .section {
+        padding: 60px 20px;
+      }
+
+      .section-title {
+        font-size: 1.8em;
+        margin-bottom: 40px;
+      }
+
+      .formations-grid,
+      .advantages-grid {
+        gap: 20px;
+      }
+
+      .formation-header {
+        height: 140px;
+        font-size: 3em;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .trust-section {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .hero-visual {
+        height: 250px;
+      }
+
+      .mockup-laptop {
+        width: 200px;
+        height: 130px;
+        font-size: 0.8em;
+      }
+
+      .mockup-phone {
+        width: 90px;
+        height: 180px;
+      }
+
+      .floating-card {
+        width: 110px;
+        font-size: 0.7em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav>
+    <div class="logo-container" onclick="scrollToElement('top')">
+      <div class="logo-icon">K</div>
+      <div class="logo-text">K.SHOP</div>
+    </div>
+    <ul class="nav-links">
+      <li><a onclick="scrollToElement('formations')">Formations</a></li>
+      <li><a onclick="scrollToElement('testimonials')">Avis</a></li>
+      <li><a onclick="scrollToElement('faq')">FAQ</a></li>
+      <li><a onclick="scrollToElement('contact')">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero-content">
+      <h1>
+        <span class="word">Transformez</span>
+        <span class="word">vos</span>
+        <span class="word">compétences</span>
+        <span class="word">en</span>
+        <span class="word">revenus</span>
+      </h1>
+      <p class="hero-subtitle">Des formations créées par des experts pour apprendre rapidement et générer des résultats concrets dans votre activité.</p>
+      
+      <div class="hero-benefits">
+        <div class="benefit-tag">✓ <strong>Accès immédiat</strong> après achat</div>
+        <div class="benefit-tag">✓ <strong>À vie</strong> - révisez quand vous voulez</div>
+        <div class="benefit-tag">✓ <strong>Mises à jour</strong> gratuites</div>
+      </div>
+
+      <div class="hero-buttons">
+        <button class="btn-primary" onclick="scrollToElement('formations')">Découvrir les formations</button>
+        <button class="btn-secondary" onclick="scrollToElement('testimonials')">Lire les avis</button>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="mockup-container">
+        <div class="mockup-laptop">
+          <div class="mockup-screen">
+            <span>📚</span>
+            <span>Formation</span>
+          </div>
+        </div>
+        <div class="mockup-phone">
+          <div class="phone-screen">📱</div>
+        </div>
+        <div class="floating-card">
+          <strong style="color: var(--accent-gold);">Module 1</strong>
+          <p style="font-size: 0.7em; margin-top: 4px;">Débutant</p>
+        </div>
+        <div class="floating-card">
+          <strong style="color: var(--accent-gold);">Module 2</strong>
+          <p style="font-size: 0.7em; margin-top: 4px;">Intermédiaire</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY LEARN -->
+  <section class="why-learn-section">
+    <div class="section">
+      <h2 class="section-title">Pourquoi apprendre cette compétence ?</h2>
+      <div class="why-learn-grid">
+        <div class="why-learn-card">
+          <div class="why-learn-icon">💼</div>
+          <h3>Développez votre expertise</h3>
+          <p>Maîtrisez les compétences les plus demandées du marché pour progresser dans votre domaine.</p>
+        </div>
+        <div class="why-learn-card">
+          <div class="why-learn-icon">📈</div>
+          <h3>Augmentez votre valeur</h3>
+          <p>Des compétences rares = une plus grande valeur. Devenez incontournable dans votre secteur.</p>
+        </div>
+        <div class="why-learn-card">
+          <div class="why-learn-icon">🚀</div>
+          <h3>Accélérez votre croissance</h3>
+          <p>Apprenez rapidement les meilleures pratiques et appliquez-les immédiatement à votre activité.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST -->
+  <div class="trust-section">
+    <div class="trust-item">
+      <span class="trust-item-icon">🔒</span>
+      <div class="trust-item-text">Paiement sécurisé avec Stripe</div>
+    </div>
+    <div class="trust-item">
+      <span class="trust-item-icon">⚡</span>
+      <div class="trust-item-text">Accès instantané après achat</div>
+    </div>
+    <div class="trust-item">
+      <span class="trust-item-icon">💻</span>
+      <div class="trust-item-text">Sur ordinateur et mobile</div>
+    </div>
+    <div class="trust-item">
+      <span class="trust-item-icon">🔄</span>
+      <div class="trust-item-text">Mises à jour incluses</div>
+    </div>
+    <div class="trust-item">
+      <span class="trust-item-icon">📧</span>
+      <div class="trust-item-text">Support par email</div>
+    </div>
+  </div>
+
+  <!-- FORMATIONS -->
+  <section class="formations-section" id="formations">
+    <div class="section">
+      <h2 class="section-title">Ce que contient la formation</h2>
+      <div id="message"></div>
+      <div id="products" class="formations-grid"></div>
+    </div>
+  </section>
+
+  <!-- ADVANTAGES -->
+  <section class="advantages-section">
+    <div class="section">
+      <h2 class="section-title">Pourquoi choisir K.SHOP</h2>
+      <div class="advantages-grid">
+        <div class="advantage-card">
+          <span class="advantage-icon">📚</span>
+          <h3>Contenu Premium</h3>
+          <p>Créé par des experts avec expérience concrète et résultats mesurables.</p>
+        </div>
+        <div class="advantage-card">
+          <span class="advantage-icon">⚡</span>
+          <h3>Résultats Rapides</h3>
+          <p>Applicable immédiatement. Voyez les résultats concrets en quelques semaines.</p>
+        </div>
+        <div class="advantage-card">
+          <span class="advantage-icon">🎯</span>
+          <h3>100% Pratique</h3>
+          <p>Pas de théorie inutile. Chaque leçon = action concrète à appliquer.</p>
+        </div>
+        <div class="advantage-card">
+          <span class="advantage-icon">💬</span>
+          <h3>Communauté Active</h3>
+          <p>Accès à une communauté d'apprenants sérieux pour s'entraider.</p>
+        </div>
+        <div class="advantage-card">
+          <span class="advantage-icon">🔄</span>
+          <h3>Toujours à jour</h3>
+          <p>Le contenu évolue continuellement avec les tendances du marché.</p>
+        </div>
+        <div class="advantage-card">
+          <span class="advantage-icon">♾️</span>
+          <h3>Accès illimité</h3>
+          <p>Une fois acheté, c'est pour toujours. Révisez quand vous le souhaitez.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials-section" id="testimonials">
+    <div class="section">
+      <h2 class="section-title">Ce que disent nos apprenants</h2>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Excellente formation ! J'ai pu appliquer les concepts immédiatement. Le contenu est bien structuré et facile à comprendre. Vraiment satisfait !"</p>
+        <div class="testimonial-author">Apprenant K.SHOP</div>
+        <div class="testimonial-role">Résultat concret obtenu</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq-section" id="faq">
+    <div class="section">
+      <h2 class="section-title">Questions fréquentes</h2>
+      <div class="faq-container">
+        <div class="faq-item">
+          <div class="faq-header">
+            <span>Combien de temps ai-je accès au contenu ?</span>
+            <span class="faq-icon">▼</span>
+          </div>
+          <div class="faq-body">Vous avez un accès illimité. Une fois acheté, vous pouvez consulter le contenu autant de fois que vous le souhaitez, indéfiniment.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-header">
+            <span>Puis-je accéder sur mobile ?</span>
+            <span class="faq-icon">▼</span>
+          </div>
+          <div class="faq-body">Oui ! Le contenu est accessible sur tous vos appareils : ordinateur, tablette et smartphone.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-header">
+            <span>Que se passe-t-il après l'achat ?</span>
+            <span class="faq-icon">▼</span>
+          </div>
+          <div class="faq-body">Vous recevez un email avec l'accès immédiat au contenu. Pas d'attente, c'est instantané.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-header">
+            <span>Le contenu est-il mis à jour ?</span>
+            <span class="faq-icon">▼</span>
+          </div>
+          <div class="faq-body">Oui. Nous mettons à jour régulièrement le contenu pour refléter les dernières tendances et meilleures pratiques.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-header">
+            <span>Comment contacter le support ?</span>
+            <span class="faq-icon">▼</span>
+          </div>
+          <div class="faq-body">Vous pouvez nous contacter par email. Nous répondons dans les 24 heures.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact-section" id="contact">
+    <div class="section">
+      <h2 class="section-title">Contactez-nous</h2>
+      <div class="contact-card">
+        <h3>Une question ?</h3>
+        <p>N'hésitez pas à nous écrire. Nous répondons dans les 24 heures.</p>
+        <a href="mailto:contact@k-shop.com" class="contact-email">📧 contact@k-shop.com</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>K.SHOP</h4>
+        <p>Formations premium pour développer vos compétences et atteindre vos objectifs.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Navigation</h4>
+        <a onclick="scrollToElement('formations')">Formations</a>
+        <a onclick="scrollToElement('testimonials')">Avis</a>
+        <a onclick="scrollToElement('faq')">FAQ</a>
+        <a onclick="scrollToElement('contact')">Contact</a>
+      </div>
+      <div class="footer-section">
+        <h4>Légal</h4>
+        <a href="#">Mentions légales</a>
+        <a href="#">Politique de confidentialité</a>
+        <a href="#">Conditions d'utilisation</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 K.SHOP - Tous droits réservés</p>
+    </div>
+  </footer>
+
+  <script>
+    const API_URL = 'http://localhost:5000/api';
+
+    // Scroll function
+    function scrollToElement(id) {
+      const element = document.getElementById(id);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+      document.querySelector('nav').classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // Load products
+    async function loadProducts() {
+      try {
+        const res = await fetch(`${API_URL}/products`);
+        const products = await res.json();
+        const productsDiv = document.getElementById('products');
+        
+        productsDiv.innerHTML = products.map((p, idx) => `
+          <div class="formation-card">
+            ${idx === 0 ? '<span class="formation-badge">POPULAIRE</span>' : ''}
+            <div class="formation-header">${p.type === 'digital' ? '📚' : '🎁'}</div>
+            <div class="formation-body">
+              <div class="formation-level">⭐ Débutant à avancé</div>
+              <h3>${p.name}</h3>
+              <p>${p.description}</p>
+              <div class="formation-meta">
+                <div class="formation-meta-item">
+                  <span class="meta-icon">⏱️</span>
+                  <div class="meta-label">Durée</div>
+                  <div class="meta-value">2h30+</div>
+                </div>
+                <div class="formation-meta-item">
+                  <span class="meta-icon">📚</span>
+                  <div class="meta-label">Modules</div>
+                  <div class="meta-value">12</div>
+                </div>
+                <div class="formation-meta-item">
+                  <span class="meta-icon">📱</span>
+                  <div class="meta-label">Accès</div>
+                  <div class="meta-value">PC + Mobile</div>
+                </div>
+              </div>
+              <div class="formation-price">
+                <span class="price-current">20€</span>
+                <span class="price-old">50€</span>
+              </div>
+              <button class="btn-primary" onclick="buyProduct(${p.id}, '${p.name}', ${p.price})">Acheter maintenant</button>
+            </div>
+          </div>
+        `).join('');
+      } catch (error) {
+        console.error('Erreur:', error);
+      }
+    }
+
+    // Buy product
+    async function buyProduct(id, name, price) {
+      try {
+        const res = await fetch(`${API_URL}/payments/create-payment-intent`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ amount: price, productId: id, productName: name })
+        });
+        const data = await res.json();
+        
+        if (!data.success) throw new Error('Erreur');
+        
+        showMessage(`✅ ${name} - Accès en cours...`, 'success');
+        
+        await fetch(`${API_URL}/emails/send-confirmation`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: 'client@example.com', productName: name, amount: price })
+        });
+      } catch (error) {
+        showMessage('Une erreur est survenue', 'error');
+      }
+    }
+
+    // Show message
+    function showMessage(msg, type) {
+      const messageDiv = document.getElementById('message');
+      const className = type === 'success' ? 'message-success' : 'message-error';
+      messageDiv.innerHTML = `<div class="${className}">${msg}</div>`;
+      setTimeout(() => messageDiv.innerHTML = '', 3000);
+    }
+
+    // FAQ toggle
+    document.querySelectorAll('.faq-header').forEach(header => {
+      header.addEventListener('click', () => {
+        header.parentElement.classList.toggle('active');
+      });
+    });
+
+    // Load on ready
+    window.addEventListener('load', () => {
+      loadProducts();
+    });
+  </script>
+</body>
+</html>
