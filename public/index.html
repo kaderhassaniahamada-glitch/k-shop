@@ -201,6 +201,11 @@
       font-weight: 400;
     }
 
+    .hero-subtitle strong {
+      color: #ff6b6b;
+      font-weight: 700;
+    }
+
     @keyframes fadeIn {
       from { opacity: 0; }
       to { opacity: 1; }
@@ -800,6 +805,7 @@
     .faq-item:nth-child(3) { animation-delay: 0.2s; }
     .faq-item:nth-child(4) { animation-delay: 0.3s; }
     .faq-item:nth-child(5) { animation-delay: 0.4s; }
+    .faq-item:nth-child(6) { animation-delay: 0.5s; }
 
     .faq-item:hover {
       border-color: rgba(212, 175, 55, 0.2);
@@ -950,6 +956,7 @@
       right: 20px;
       z-index: 2000;
       animation: slideInRight 0.4s ease-out;
+      max-width: 400px;
     }
 
     @keyframes slideInRight {
@@ -965,6 +972,12 @@
       box-shadow: 0 12px 30px rgba(5, 150, 105, 0.3);
       font-weight: 600;
       font-size: 0.95em;
+    }
+
+    .message-success a {
+      color: #fff;
+      text-decoration: underline;
+      font-weight: 700;
     }
 
     .message-error {
@@ -1113,7 +1126,7 @@
         <span class="word">en</span>
         <span class="word">revenus</span>
       </h1>
-      <p class="hero-subtitle">Des formations créées par des experts pour apprendre rapidement et générer des résultats concrets dans votre activité.</p>
+      <p class="hero-subtitle">Des formations créées par des experts pour apprendre rapidement et générer des résultats concrets. <strong>⚠️ Formation limitée à 30 places - Sécurise ton accès maintenant !</strong></p>
       
       <div class="hero-benefits">
         <div class="benefit-tag">✓ <strong>Accès immédiat</strong> après achat</div>
@@ -1194,7 +1207,7 @@
     </div>
     <div class="trust-item">
       <span class="trust-item-icon">📧</span>
-      <div class="trust-item-text">Support par email</div>
+      <div class="trust-item-text">Support par Discord</div>
     </div>
   </div>
 
@@ -1229,8 +1242,8 @@
         </div>
         <div class="advantage-card">
           <span class="advantage-icon">💬</span>
-          <h3>Communauté Active</h3>
-          <p>Accès à une communauté d'apprenants sérieux pour s'entraider.</p>
+          <h3>Support Discord</h3>
+          <p>Accès à une communauté d'apprenants et support direct avec Kader.</p>
         </div>
         <div class="advantage-card">
           <span class="advantage-icon">🔄</span>
@@ -1285,7 +1298,7 @@
             <span>Que se passe-t-il après l'achat ?</span>
             <span class="faq-icon">▼</span>
           </div>
-          <div class="faq-body">Vous recevez un email avec l'accès immédiat au contenu. Pas d'attente, c'est instantané.</div>
+          <div class="faq-body">Vous recevez un email avec l'accès immédiat au contenu + un lien Discord exclusif pour le support. Pas d'attente, c'est instantané.</div>
         </div>
 
         <div class="faq-item">
@@ -1298,10 +1311,10 @@
 
         <div class="faq-item">
           <div class="faq-header">
-            <span>Comment contacter le support ?</span>
+            <span>Puis-je me faire rembourser ?</span>
             <span class="faq-icon">▼</span>
           </div>
-          <div class="faq-body">Vous pouvez nous contacter par email. Nous répondons dans les 24 heures.</div>
+          <div class="faq-body">Les formations digitales ne sont pas remboursables une fois achetées car tu accèdes immédiatement au contenu. Cependant, si tu rencontres un problème technique, rejoins notre Discord exclusif pour un support direct.</div>
         </div>
       </div>
     </div>
@@ -1313,7 +1326,7 @@
       <h2 class="section-title">Contactez-nous</h2>
       <div class="contact-card">
         <h3>Une question ?</h3>
-        <p>N'hésitez pas à nous écrire. Nous répondons dans les 24 heures.</p>
+        <p>N'hésitez pas à nous écrire ou rejoins notre Discord exclusif pour un support direct et rapide.</p>
         <a href="mailto:contact@k-shop.com" class="contact-email">📧 contact@k-shop.com</a>
       </div>
     </div>
@@ -1374,7 +1387,7 @@
             ${idx === 0 ? '<span class="formation-badge">POPULAIRE</span>' : ''}
             <div class="formation-header">${p.type === 'digital' ? '📚' : '🎁'}</div>
             <div class="formation-body">
-              <div class="formation-level">⭐ Débutant à avancé</div>
+              <div class="formation-level">⭐ Débutant à avancé | 🔴 12 places restantes</div>
               <h3>${p.name}</h3>
               <p>${p.description}</p>
               <div class="formation-meta">
@@ -1419,7 +1432,11 @@
         
         if (!data.success) throw new Error('Erreur');
         
-        showMessage(`✅ ${name} - Accès en cours...`, 'success');
+        showMessage(`✅ ${name} - Accès confirmé !`, 'success');
+        
+        setTimeout(() => {
+          showMessage(`🎉 Bienvenue ! Rejoins notre Discord exclusif : <a href="https://discord.gg/JsBGJyW3Xz" target="_blank">Clique ici</a>`, 'success');
+        }, 1500);
         
         await fetch(`${API_URL}/emails/send-confirmation`, {
           method: 'POST',
@@ -1436,7 +1453,7 @@
       const messageDiv = document.getElementById('message');
       const className = type === 'success' ? 'message-success' : 'message-error';
       messageDiv.innerHTML = `<div class="${className}">${msg}</div>`;
-      setTimeout(() => messageDiv.innerHTML = '', 3000);
+      setTimeout(() => messageDiv.innerHTML = '', 5000);
     }
 
     // FAQ toggle
