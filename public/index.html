@@ -1315,6 +1315,7 @@
 
   <script>
     const API_URL = 'https://k-shop-46cn.onrender.com/api';
+    let hasPurchased = false;
 
     function scrollToElement(id) {
       const element = document.getElementById(id);
@@ -1382,6 +1383,8 @@
         
         if (!data.success) throw new Error('Erreur');
         
+        hasPurchased = true;
+        
         showMessage(`✅ ${name} - Accès confirmé !`, 'success');
         
         setTimeout(() => {
@@ -1414,10 +1417,7 @@
     window.addEventListener('load', () => {
       loadProducts();
 
-      // Discord Badge (permanent, always visible)
       const discordBadge = document.createElement('a');
-      discordBadge.href = 'https://discord.gg/JsBGJyW3Xz';
-      discordBadge.target = '_blank';
       discordBadge.innerHTML = '💬 Discord';
       discordBadge.style.cssText = `
         position: fixed;
@@ -1435,14 +1435,26 @@
         transition: all 0.3s ease;
         cursor: pointer;
       `;
+      
+      discordBadge.onclick = (e) => {
+        e.preventDefault();
+        if (hasPurchased) {
+          window.open('https://discord.gg/JsBGJyW3Xz', '_blank');
+        } else {
+          showMessage('🔐 Accès Discord réservé aux clients ! Achète une formation pour rejoindre notre communauté exclusive.', 'error');
+        }
+      };
+      
       discordBadge.onmouseover = () => {
         discordBadge.style.transform = 'scale(1.1)';
         discordBadge.style.boxShadow = '0 12px 32px rgba(88, 101, 242, 0.5)';
       };
+      
       discordBadge.onmouseout = () => {
         discordBadge.style.transform = 'scale(1)';
         discordBadge.style.boxShadow = '0 8px 24px rgba(88, 101, 242, 0.3)';
       };
+      
       document.body.appendChild(discordBadge);
     });
   </script>
